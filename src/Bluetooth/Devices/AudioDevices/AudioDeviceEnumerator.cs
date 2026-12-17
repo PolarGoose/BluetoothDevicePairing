@@ -66,6 +66,11 @@ internal static class AudioDeviceEnumerator
     private static IEnumerable<IConnector> EnumerateConnectors(IMMDevice audioEndPoint)
     {
         var topology = Activate<IDeviceTopology>(audioEndPoint);
+        if (topology is null)
+        {
+            yield break;
+        }
+
         for (uint i = 0; i < topology.GetConnectorCount(); i++)
         {
             yield return topology.GetConnector(i);

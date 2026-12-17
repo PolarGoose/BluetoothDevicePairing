@@ -8,8 +8,8 @@ Function Error($msg) {
 }
 
 Function CheckReturnCodeOfPreviousCommand($msg) {
-  if(-Not $?) {
-    Error "${msg}. Error code: $LastExitCode"
+  if ($LASTEXITCODE -ne 0) {
+    Error "${msg}. Error code: $LASTEXITCODE"
   }
 }
 
