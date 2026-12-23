@@ -6,6 +6,7 @@ internal sealed class Adapter
     private readonly Windows.Devices.Radios.Radio radio;
 
     public Windows.Devices.Radios.RadioState State => radio.State;
+    public string Id => adapterInfo.Id;
     public string Name => adapterInfo.Name;
     public AdapterMacAddress MacAddress { get; }
     public bool IsDefault { get; }

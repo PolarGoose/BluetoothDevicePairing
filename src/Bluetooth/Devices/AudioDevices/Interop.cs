@@ -19,8 +19,7 @@ public enum KsPropertyKind : uint
 
 public enum KSPROPERTY_BTAUDIO : uint
 {
-    KSPROPERTY_ONESHOT_RECONNECT = 0,
-    KSPROPERTY_ONESHOT_DISCONNECT = 1
+    KSPROPERTY_ONESHOT_RECONNECT = 0
 }
 
 public static class KsPropertyId

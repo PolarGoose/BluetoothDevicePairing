@@ -8,7 +8,7 @@ internal sealed class DeviceInfoId
 {
     public DeviceType DeviceType { get; }
     public DeviceMacAddress DeviceMac { get; }
-    private AdapterMacAddress AdapterMac { get; }
+    public AdapterMacAddress AdapterMac { get; }
 
     public DeviceInfoId(Windows.Devices.Enumeration.DeviceInformation info)
     {

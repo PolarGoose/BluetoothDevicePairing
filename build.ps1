@@ -14,12 +14,12 @@ Function CheckReturnCodeOfPreviousCommand($msg) {
 }
 
 Function GetVersion() {
-  try { $commitTag = git describe --exact-match --tags HEAD 2> $null } catch { }
-  if(-Not $?) {
+  try { $tag = git -C $PSScriptRoot describe --exact-match --tags HEAD 2> $null } catch { $tag = $null }
+  if (-not $tag) {
     Info "The commit is not tagged. Use 'v0.0-dev' as a tag instead"
-    $commitTag = "v0.0-dev"
+    $tag = "v0.0-dev"
   }
-  return "$($commitTag.Substring(1))"
+  return "$($tag.Substring(1))"
 }
 
 Set-StrictMode -Version Latest

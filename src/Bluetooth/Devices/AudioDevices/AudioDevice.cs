@@ -31,12 +31,6 @@ internal sealed class AudioDevice
         GetKsProperty(KSPROPERTY_BTAUDIO.KSPROPERTY_ONESHOT_RECONNECT);
     }
 
-    public void Disconnect()
-    {
-        Console.WriteLine($"Request to disconnect audio device '{Name}'");
-        GetKsProperty(KSPROPERTY_BTAUDIO.KSPROPERTY_ONESHOT_DISCONNECT);
-    }
-
     private void GetKsProperty(KSPROPERTY_BTAUDIO btAudioProperty)
     {
         var ksProperty = new KsProperty(KsPropertyId.KSPROPSETID_BtAudio, btAudioProperty, KsPropertyKind.KSPROPERTY_TYPE_GET);
